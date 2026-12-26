@@ -78,3 +78,10 @@ print(df[df["main_goal"] == "missed"][["drug_slug", "date", "what", "source_name
 ## Limitations
 
 Sponsor press releases remain sponsor claims until full peer-reviewed publications and ClinicalTrials.gov results tables are posted. Every record preserves the exact quoted sentence and source URL so readers can verify or challenge any entry directly.
+
+## Live API, CSV Feed & Weekly Newsletter
+
+- **Live JSON API (no key, CC BY 4.0):** https://newscience.ac/api/v1/trial-results
+- **Live CSV download:** https://newscience.ac/api/v1/trial-results?format=csv
+- **Filter by primary-endpoint outcome:** `https://newscience.ac/api/v1/trial-results?goal=met` (`met`, `missed`, `mixed`, `none_set`, `follow_up`, `not_said`, `update`)
+- **Weekly primary-source biotech briefing (Substack):** https://newscienceac.substack.com
