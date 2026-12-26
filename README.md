@@ -88,3 +88,19 @@ Sponsor press releases remain sponsor claims until full peer-reviewed publicatio
 - **Live CSV download:** https://newscience.ac/api/v1/trial-results?format=csv
 - **Filter by primary-endpoint outcome:** `https://newscience.ac/api/v1/trial-results?goal=met` (`met`, `missed`, `mixed`, `none_set`, `follow_up`, `not_said`, `update`)
 - **Weekly primary-source biotech briefing (Substack):** https://newscienceac.substack.com
+
+## Apache Parquet Direct Load & Q1 2027 Biotech Catalyst Bundle
+
+Load the Apache Parquet snapshot directly in Python (`pandas` / `pyarrow` / `duckdb`):
+
+```python
+import pandas as pd
+df = pd.read_parquet("https://raw.githubusercontent.com/founden-bot/clinical-trial-readouts/main/data/clinical_trial_readouts.parquet")
+print(len(df), df.columns.tolist())
+```
+
+- **Full 6-Table Q1 2027 Biotech Parquet + CSV Bundle (Zenodo DOI):** https://doi.org/10.5281/zenodo.25669826
+- **J.P. Morgan Healthcare Conference 2027 Schedule (98 presenting companies, Jan 11 to 14, 2027):** https://newscience.ac/jpm-healthcare-conference-2027?utm_source=github&utm_medium=readme&utm_campaign=clinical-trial-readouts
+- **Biotech Catalyst Calendar 2027 (218 companies, 399 events):** https://newscience.ac/biotech-catalyst-calendar?utm_source=github&utm_medium=readme&utm_campaign=clinical-trial-readouts
+- **Weekly Primary-Source Biotech Briefing (Substack):** https://newscienceac.substack.com
+- **Same-day change alerts, all 731 drug dossiers & API keys:** https://newscience.ac/pricing?utm_source=github&utm_medium=readme&utm_campaign=clinical-trial-readouts
