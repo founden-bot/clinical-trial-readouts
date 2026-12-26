@@ -74,6 +74,9 @@ print(df[df["main_goal"] == "missed"][["drug_slug", "date", "what", "source_name
 - **FDA Complete Response Letters (339 applications, 454 letters):** [newscience.ac/complete-response-letters](https://newscience.ac/complete-response-letters?utm_source=github&utm_medium=repo&utm_campaign=clinical_trial_readouts) | [GitHub](https://github.com/founden-bot/fda-complete-response-letters) | [Zenodo](https://doi.org/10.5281/zenodo.25664299)
 - **After the Paper (what happened after landmark drug and AI-bio papers):** [newscience.ac/after-the-paper](https://newscience.ac/after-the-paper?utm_source=github&utm_medium=repo&utm_campaign=clinical_trial_readouts)
 - **Independent Bio-ML Benchmark Audits (39 peer-reviewed third-party tests):** [newscience.ac/audits](https://newscience.ac/audits?utm_source=github&utm_medium=repo&utm_campaign=clinical_trial_readouts)
+- [Clinical trial results expected in 2027](https://github.com/founden-bot/expected-trial-results-2027), by quarter, each with the company's own sentence
+- [Who presents when at the J.P. Morgan Healthcare Conference 2027](https://github.com/founden-bot/jpm-healthcare-conference-2027), with a calendar file
+- [Biotech catalyst calendar 2027](https://newscience.ac/biotech-catalyst-calendar): FDA dates and expected results together, by company
 
 ## Limitations
 
