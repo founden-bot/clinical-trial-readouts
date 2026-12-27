@@ -70,7 +70,7 @@ print(df[df["main_goal"] == "missed"][["drug_slug", "date", "what", "source_name
 ## Companion open datasets by NewScience
 
 - **AI-Designed Drugs Primary-Source Attribution (38 of 141 AI-designed):** [newscience.ac/ai-designed-drugs](https://newscience.ac/ai-designed-drugs?utm_source=github&utm_medium=repo&utm_campaign=clinical_trial_readouts) | [GitHub](https://github.com/founden-bot/ai-designed-drugs-clinical-evidence) | [Zenodo](https://doi.org/10.5281/zenodo.25650586)
-- **FDA PDUFA Decision Calendar (82 waiting, 26 decided):** [newscience.ac/pdufa-calendar](https://newscience.ac/pdufa-calendar?utm_source=github&utm_medium=repo&utm_campaign=clinical_trial_readouts) | [GitHub](https://github.com/founden-bot/pdufa-calendar) | [Zenodo](https://doi.org/10.5281/zenodo.25663673)
+- **FDA PDUFA Decision Calendar (when the FDA decides on each drug, with the company's own sentence):** [newscience.ac/pdufa-calendar](https://newscience.ac/pdufa-calendar?utm_source=github&utm_medium=repo&utm_campaign=clinical_trial_readouts) | [GitHub](https://github.com/founden-bot/pdufa-calendar) | [Zenodo](https://doi.org/10.5281/zenodo.25679099)
 - **FDA Complete Response Letters (339 applications, 454 letters):** [newscience.ac/complete-response-letters](https://newscience.ac/complete-response-letters?utm_source=github&utm_medium=repo&utm_campaign=clinical_trial_readouts) | [GitHub](https://github.com/founden-bot/fda-complete-response-letters) | [Zenodo](https://doi.org/10.5281/zenodo.25664299)
 - **After the Paper (what happened after landmark drug and AI-bio papers):** [newscience.ac/after-the-paper](https://newscience.ac/after-the-paper?utm_source=github&utm_medium=repo&utm_campaign=clinical_trial_readouts)
 - **Independent Bio-ML Benchmark Audits (39 peer-reviewed third-party tests):** [newscience.ac/audits](https://newscience.ac/audits?utm_source=github&utm_medium=repo&utm_campaign=clinical_trial_readouts)
@@ -99,9 +99,10 @@ df = pd.read_parquet("https://raw.githubusercontent.com/founden-bot/clinical-tri
 print(len(df), df.columns.tolist())
 ```
 
-- [Six clinical datasets, CSV and Parquet](https://doi.org/10.5281/zenodo.25677475) (version 1.1.0, with corrected event titles and company identifiers)
+- **Look up one drug, company, ticker or trial:** `https://newscience.ac/verify/<name>`, for example [SRPT](https://newscience.ac/verify/SRPT?utm_source=github&utm_medium=readme&utm_campaign=lookup) or [imlifidase](https://newscience.ac/verify/imlifidase?utm_source=github&utm_medium=readme&utm_campaign=lookup). As JSON: `https://newscience.ac/api/v1/verify-trial?q=SRPT`. No key.
+- [Six clinical datasets, CSV and Parquet](https://doi.org/10.5281/zenodo.25679262) (version 1.1.1, with corrected FDA dates)
 - [JPM meeting planner for Excel and the browser](https://github.com/founden-bot/jpm-healthcare-conference-2027#plan-coverage-by-company) to divide talks among colleagues and prepare questions from upcoming filings and trial results
 - **J.P. Morgan Healthcare Conference 2027 Schedule (98 presenting companies, Jan 11 to 14, 2027):** https://newscience.ac/jpm-healthcare-conference-2027?utm_source=github&utm_medium=readme&utm_campaign=clinical-trial-readouts
-- **Biotech Catalyst Calendar 2027 (218 companies, 399 events):** https://newscience.ac/biotech-catalyst-calendar?utm_source=github&utm_medium=readme&utm_campaign=clinical-trial-readouts
+- **Biotech Catalyst Calendar 2027 (conference talks, expected trial results and FDA dates by company):** https://newscience.ac/biotech-catalyst-calendar?utm_source=github&utm_medium=readme&utm_campaign=clinical-trial-readouts
 - **Weekly Primary-Source Biotech Briefing (Substack):** https://newscienceac.substack.com
 - **Same-day change alerts, all 731 drug dossiers & API keys:** https://newscience.ac/pricing?utm_source=github&utm_medium=readme&utm_campaign=clinical-trial-readouts
