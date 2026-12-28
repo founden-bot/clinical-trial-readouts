@@ -21,6 +21,16 @@ We found links for **187 trials** through the registry and **221** after adding 
 second search. The combined set contains 579 trial-paper pairs and 541 distinct papers.
 Of the 111 trials with no match, 74 already had a results table on ClinicalTrials.gov.
 
+## Starting with PubMed IDs or DOIs?
+
+[Check trial numbers on NewScience](https://newscience.ac/nct-to-pubmed?utm_source=github&utm_medium=repo&utm_campaign=pubmed_nct) · [Download field flags](pubmed-nct-fields-2026-12-28.csv) · [Read the notebook](pubmed-to-nct.ipynb) · [Run in Colab](https://colab.research.google.com/github/founden-bot/clinical-trial-readouts/blob/main/publications/pubmed-to-nct.ipynb)
+
+On 2026-12-28 we looked for each trial number in the linked PubMed record. Of 579 pairs,
+526 had the number in the title or abstract and **44 more** had it only in the
+secondary identifier field. The other 9 were marked as results in ClinicalTrials.gov.
+The comparison covers only the pairs in this sample. Of the 221 linked trials,
+118 had multiple papers, so check for overlapping participants before adding counts.
+
 ## Rebuild both sets of links
 
 One row represents an NCT and a PubMed ID. A blank PMID keeps trials with no candidate in the denominator.
