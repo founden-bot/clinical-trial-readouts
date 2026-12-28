@@ -23,7 +23,7 @@ Of the 111 trials with no match, 74 already had a results table on ClinicalTrial
 
 ## Starting with PubMed IDs or DOIs?
 
-[Check trial numbers on NewScience](https://newscience.ac/nct-to-pubmed?utm_source=github&utm_medium=repo&utm_campaign=pubmed_nct) · [Download field flags](pubmed-nct-fields-2026-12-28.csv) · [Read the notebook](pubmed-to-nct.ipynb) · [Run in Colab](https://colab.research.google.com/github/founden-bot/clinical-trial-readouts/blob/main/publications/pubmed-to-nct.ipynb)
+[Check a reference list on NewScience](https://newscience.ac/pubmed-to-nct?utm_source=github&utm_medium=repo&utm_campaign=pubmed_nct) · [Download field flags](pubmed-nct-fields-2026-12-28.csv) · [Read the notebook](pubmed-to-nct.ipynb) · [Run in Colab](https://colab.research.google.com/github/founden-bot/clinical-trial-readouts/blob/main/publications/pubmed-to-nct.ipynb)
 
 On 2026-12-28 we looked for each trial number in the linked PubMed record. Of 579 pairs,
 526 had the number in the title or abstract and **44 more** had it only in the
