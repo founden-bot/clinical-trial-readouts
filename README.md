@@ -2,6 +2,8 @@
 
 **Last checked:** 2026-12-26 | **Zenodo DOI:** [`10.5281/zenodo.25668741`](https://doi.org/10.5281/zenodo.25668741) | **License:** CC BY 4.0 (data), MIT (scripts) | **Live Registry:** [newscience.ac](https://newscience.ac?utm_source=github&utm_medium=repo&utm_campaign=clinical_trial_readouts)
 
+**Looking for papers by trial number?** The separate [NCT to PubMed dataset and notebook](publications/) compare registry references with PubMed title and abstract searches in 332 trials. You can reproduce the counts or check your own trial numbers.
+
 ## Why this dataset exists
 
 ClinicalTrials.gov often takes 12 months or more after a trial reads out before a structured `resultsSection` table is posted. Researchers, pharma diligence teams, and biotech analysts searching raw registries frequently see "Active, not recruiting" or "Completed (no results posted)" for trials whose topline efficacy, safety holds, or terminations were already announced in press releases, SEC filings, or journal papers.
