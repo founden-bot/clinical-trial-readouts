@@ -1,0 +1,50 @@
+# From NCT numbers to PubMed papers
+
+**34 more trials had a PubMed match when we searched titles and abstracts.** Of those,
+29 had no PubMed ID in any reference in the trial record, even among background reading.
+
+[Check your own NCT numbers on NewScience](https://newscience.ac/nct-to-pubmed?utm_source=github&utm_medium=notebook&utm_campaign=nct_pubmed)
+or run these cells with Python 3. No account or API key is required. The dated file is separate from the announced
+trial readouts in the parent directory.
+
+This snapshot covers 332 completed industry-led interventional drug or biological trials with at least
+one US location and an actual primary completion date in 2024. The registry phase includes Phase 3, so we retain
+34 combined Phase 2/3 studies. Primary completion is when the last participant provided data
+for the primary outcome. A study may have continued after that date.
+
+ClinicalTrials.gov processed these records on 2026-12-22. NewScience checked them and Europe PMC on 2026-12-28.
+The CSV contains identifiers, dates and link classifications. No abstracts are reproduced.
+
+[Download the CSV](nct-pubmed-2026-12-28.csv) · [Read the notebook](nct-to-pubmed.ipynb) · [Run in Colab](https://colab.research.google.com/github/founden-bot/clinical-trial-readouts/blob/main/publications/nct-to-pubmed.ipynb)
+
+We found links for **187 trials** through the registry and **221** after adding the
+second search. The combined set contains 579 trial-paper pairs and 541 distinct papers.
+Of the 111 trials with no match, 74 already had a results table on ClinicalTrials.gov.
+
+## Rebuild both sets of links
+
+One row represents an NCT and a PubMed ID. A blank PMID keeps trials with no candidate in the denominator.
+ClinicalTrials.gov references labelled RESULT (entered as a result) or DERIVED (linked automatically) make up
+the registry set. BACKGROUND rows are retained for inspection but make no contribution on their own.
+The second set counts exact NCT numbers in titles or abstracts of PubMed records indexed by Europe PMC.
+The same PMID can name several trials. Count each pair once, then count distinct trials and distinct papers
+separately. A results table on the registry is measured independently.
+
+A paper can be a protocol, a review or a later analysis. Read it to see which question it answers.
+Missing matches cannot establish that a trial went unpublished. The figures describe this cohort only.
+
+### Source queries
+
+[ClinicalTrials.gov](https://clinicaltrials.gov/) API v2 studies query.term
+
+`AREA[StudyType]INTERVENTIONAL AND AREA[Phase]PHASE3 AND AREA[LeadSponsorClass]INDUSTRY AND AREA[OverallStatus]COMPLETED AND AREA[PrimaryCompletionDate]RANGE[2024-01-01,2024-12-31] AND (AREA[InterventionType]DRUG OR AREA[InterventionType]BIOLOGICAL) AND AREA[LocationCountry]"United States"`
+
+[Europe PMC](https://europepmc.org/RestfulWebService) REST search, for example
+`SRC:MED AND TITLE_ABS:"NCT04820309"`. We matched exact identifiers within a batch, then compared the
+distinct PubMed IDs against separate title and abstract queries. New records or corrections can change
+a fresh search. This notebook counts the frozen CSV so the original result remains reproducible.
+
+NewScience, *From NCT numbers to PubMed papers*, 2026-12-28. The original compilation and
+analysis are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source records
+remain subject to [ClinicalTrials.gov terms](https://clinicaltrials.gov/about-site/terms-conditions) and
+[Europe PMC terms](https://europepmc.org/Copyright). Cite the source services and date when reusing the file.
