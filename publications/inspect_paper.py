@@ -36,13 +36,14 @@ def rpc(method, params, number=None):
     return answer["result"]
 
 
-def from_client(link):
+def from_client(link, pmid):
     # Mark links opened from this example separately from an assistant's answer.
     url = urllib.parse.urlsplit(link)
     if url.scheme != "https" or url.netloc != "newscience.ac":
         raise ValueError("Unexpected record address.")
     query = "utm_source=github&utm_medium=example&utm_campaign=paper_evidence"
-    return url._replace(query=query).geturl()
+    category = "worked_example" if pmid == "33567185" else "other_paper"
+    return url._replace(query=query + "&utm_content=" + category).geturl()
 
 
 def inspect_paper(identifier):
@@ -69,17 +70,19 @@ def inspect_paper(identifier):
     if name == "find_trials_for_publications":
         if len(data["articles"]) != 1:
             raise ValueError("No unique PubMed match. Check the identifier and try one PMID.")
-        data["page"] = from_client("https://newscience.ac/pubmed-to-nct#" + data["articles"][0]["pmid"])
+        pmid = data["articles"][0]["pmid"]
+        data["page"] = from_client("https://newscience.ac/pubmed-to-nct#" + pmid, pmid)
         data["scope"] = "This server version returns trial matches and posting dates only. Group tables and citations were not checked."
     else:
+        pmid = data["paper"]["pmid"]
         registry = data["registry"]
-        registry["review_and_export"] = from_client(registry["review_and_export"])
+        registry["review_and_export"] = from_client(registry["review_and_export"], pmid)
         for trial in registry["trials"]:
             for key in ("results_and_excel", "review_and_track"):
                 if key in trial:
-                    trial[key] = from_client(trial[key])
+                    trial[key] = from_client(trial[key], pmid)
         citations = data["citations"]
-        citations["review_and_follow"] = from_client(citations["review_and_follow"])
+        citations["review_and_follow"] = from_client(citations["review_and_follow"], pmid)
     return {"tool": name, "source": SERVER, **data}
 
 
