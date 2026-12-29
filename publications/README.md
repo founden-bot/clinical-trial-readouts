@@ -29,6 +29,24 @@ Of the 111 trials with no match, 74 already had a results table on ClinicalTrial
 
 ClinicalTrials.gov processed the outcome data on 2026-12-28. NewScience retrieved them on 2026-12-29. The counts cover 840 outcome tables and 6,535 measurement cells, including 42 marked NA. Cells can describe the same participants more than once. The dated counts are available under CC BY 4.0.
 
+## Check one paper
+
+[Download inspect_paper.py](inspect_paper.py) and run it with one public PubMed ID or DOI.
+It uses only the Python 3 standard library. It sends the identifier to NewScience. No sign-in or API key is needed.
+
+```sh
+python3 inspect_paper.py 33567185
+python3 inspect_paper.py 10.1056/NEJMoa2032183 > paper.json
+```
+
+These two identifiers describe the same paper. Look for NCT03548935 and check where PubMed records the number.
+The script asks the [trial publications connector](https://newscience.ac/nct-to-pubmed?utm_source=github&utm_medium=repo&utm_campaign=paper_evidence) which tools it offers. The first field of the JSON tells you which check ran.
+
+* `inspect_paper_evidence` checks up to five trial numbers for a reciprocal reference by PMID. It returns the first primary outcome table when it fits, with groups and denominators intact. Follow `results_and_excel` for all posted tables. The separate `citations` section counts citing papers in Europe PMC by first publication date over 90 days. Open `review_and_follow` to see the list and choose whether to get updates.
+* `find_trials_for_publications` returns trial matches and registry posting dates on servers that only offer this lookup. Open `page` to review the matches.
+
+A trial number in a paper may refer to another study. A registry table describes what was posted there, which may differ from the authors’ analysis. A citation can dispute the paper. A missing count means the source could not be checked. Never count that as zero.
+
 ## Starting with PubMed IDs or DOIs?
 
 [Check a reference list on NewScience](https://newscience.ac/pubmed-to-nct?utm_source=github&utm_medium=repo&utm_campaign=pubmed_nct) · [Download field flags](pubmed-nct-fields-2026-12-28.csv) · [Read the notebook](pubmed-to-nct.ipynb) · [Run in Colab](https://colab.research.google.com/github/founden-bot/clinical-trial-readouts/blob/main/publications/pubmed-to-nct.ipynb)
