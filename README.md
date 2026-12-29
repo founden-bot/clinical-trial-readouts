@@ -4,6 +4,8 @@
 
 **Looking for papers by trial number?** The separate [NCT to PubMed dataset and notebook](publications/) compare registry references with PubMed title and abstract searches in 332 trials. You can reproduce the counts or check your own trial numbers.
 
+**Starting with a single paper?** [Check a PMID or DOI in Python](publications/#check-one-paper) or [paste the identifier into NewScience](https://newscience.ac/pubmed-to-nct?utm_source=github&utm_medium=repo&utm_campaign=paper_evidence). See which trial the paper mentions and when the registry first posted results.
+
 **Starting with a list of papers?** [Reproduce the check by PubMed field](publications/pubmed-to-nct.ipynb) and see which links a title and abstract search would miss.
 
 **Looking for group results when a paper search comes up empty?** In our 2026-12-28 search, 74 trials had posted results without a PubMed match. Of these, 73 had a numeric primary outcome. [Download the study counts in Excel](publications/trial-outcome-counts-2026-12-29.xlsx) or [reproduce the analysis](publications/trial-outcomes.ipynb). You can also [check your own list of NCT numbers](https://newscience.ac/nct-to-pubmed?utm_source=github&utm_medium=repo&utm_campaign=registry_outcomes).
@@ -67,11 +69,11 @@ df = pd.read_csv("data/clinical_trial_readouts.csv")
 print(df[df["main_goal"] == "missed"][["drug_slug", "date", "what", "source_name"]].head(10))
 ```
 
-## Live alerts, full 731-drug feed, and MCP server
+## Live alerts, data feeds and MCP server
 
 - **Free email alerts (up to 5 drugs or FDA decision dates):** click **Follow by email** on any drug page at [newscience.ac/programs](https://newscience.ac/programs?utm_source=github&utm_medium=repo&utm_campaign=clinical_trial_readouts) or [newscience.ac/pdufa-calendar](https://newscience.ac/pdufa-calendar?utm_source=github&utm_medium=repo&utm_campaign=clinical_trial_readouts).
-- **Daily alerts, full 8-dataset CSV/JSON downloads, API keys, and webhooks:** [Researcher Pro ($49/mo) and Institutional Feed ($299/mo)](https://newscience.ac/pricing?utm_source=github&utm_medium=repo&utm_campaign=clinical_trial_readouts).
-- **Connect Claude, Cursor, or Codex directly (11 read-only tools, no key needed):** Streamable HTTP MCP at `https://newscience.ac/api/mcp`.
+- **Daily alerts, CSV/JSON downloads, API keys, and webhooks:** [Researcher Pro ($49/mo) and Institutional Feed ($299/mo)](https://newscience.ac/pricing?utm_source=github&utm_medium=repo&utm_campaign=clinical_trial_readouts).
+- **Connect an assistant (read-only, no key needed)** with `https://newscience.ac/api/mcp` for clinical and company evidence or `https://newscience.ac/api/mcp/trial-publications` for trial papers. [Connection instructions](https://newscience.ac/mcp?utm_source=github&utm_medium=repo&utm_campaign=paper_evidence#connect).
 
 ## Companion open datasets by NewScience
 
@@ -111,4 +113,4 @@ print(len(df), df.columns.tolist())
 - **J.P. Morgan Healthcare Conference 2027 Schedule (98 presenting companies, Jan 11 to 14, 2027):** https://newscience.ac/jpm-healthcare-conference-2027?utm_source=github&utm_medium=readme&utm_campaign=clinical-trial-readouts
 - **Biotech Catalyst Calendar 2027 (conference talks, expected trial results and FDA dates by company):** https://newscience.ac/biotech-catalyst-calendar?utm_source=github&utm_medium=readme&utm_campaign=clinical-trial-readouts
 - **Weekly Primary-Source Biotech Briefing (Substack):** https://newscienceac.substack.com
-- **Same-day change alerts, all 731 drug dossiers & API keys:** https://newscience.ac/pricing?utm_source=github&utm_medium=readme&utm_campaign=clinical-trial-readouts
+- **Same-day change alerts, drug dossiers & API keys:** https://newscience.ac/pricing?utm_source=github&utm_medium=readme&utm_campaign=clinical-trial-readouts
