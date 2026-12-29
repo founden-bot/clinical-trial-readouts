@@ -21,6 +21,14 @@ We found links for **187 trials** through the registry and **221** after adding 
 second search. The combined set contains 579 trial-paper pairs and 541 distinct papers.
 Of the 111 trials with no match, 74 already had a results table on ClinicalTrials.gov.
 
+## What did those 74 trials report?
+
+**73 had a numeric group value for at least one primary outcome.** In [NCT04959032](https://newscience.ac/verify/NCT04959032?utm_source=github&utm_medium=notebook&utm_campaign=registry_outcomes), the registry gave no median time to relapse for either group and still reported a comparison. The [notebook](trial-outcomes.ipynb) shows how to identify that exception. A missing PubMed match does not establish that a study went unpublished.
+
+[Download the Excel counts](trial-outcome-counts-2026-12-29.xlsx) · [Download the CSV](trial-outcome-counts-2026-12-29.csv) · [Review the search](https://newscience.ac/nct-to-pubmed?utm_source=github&utm_medium=notebook&utm_campaign=registry_outcomes#study)
+
+ClinicalTrials.gov processed the outcome data on 2026-12-28. NewScience retrieved them on 2026-12-29. The counts cover 840 outcome tables and 6,535 measurement cells, including 42 marked NA. Cells can describe the same participants more than once. The dated counts are available under CC BY 4.0.
+
 ## Starting with PubMed IDs or DOIs?
 
 [Check a reference list on NewScience](https://newscience.ac/pubmed-to-nct?utm_source=github&utm_medium=repo&utm_campaign=pubmed_nct) · [Download field flags](pubmed-nct-fields-2026-12-28.csv) · [Read the notebook](pubmed-to-nct.ipynb) · [Run in Colab](https://colab.research.google.com/github/founden-bot/clinical-trial-readouts/blob/main/publications/pubmed-to-nct.ipynb)
